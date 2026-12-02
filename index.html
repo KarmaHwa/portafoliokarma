@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KARMA HWA — Dirección Visual, Ilustración Digital &amp; Diseño Gráfico</title>
+  <meta name="description" content="KARMA HWA (Karen Osuna): artista, ilustradora digital y diseñadora gráfica. Dirección visual, experimentación gráfica, tipografía y arte digital.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #0b0e13;
+      --bg-base: #101319;
+      --surface: #191c21;
+      --surface-2: #1d2025;
+      --surface-3: #272a30;
+      --border: #32353b;
+      --border-dim: #3e484f;
+      --sky: #8ed5ff;
+      --sky-bright: #38bdf8;
+      --teal: #4ddcc6;
+      --teal-soft: #88d5c9;
+      --ink-dark: #00354a;
+      --ink-teal: #003730;
+      --text: #e1e2ea;
+      --text-muted: #bdc8d1;
+      --text-dim: #87929a;
+      --display: 'Space Grotesk', system-ui, sans-serif;
+      --sans: 'Geist', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--sky);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--display);
+      color: var(--text);
+      line-height: 1.08;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 12px 24px;
+      font-family: var(--display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      color: var(--ink-teal);
+    }
+
+    .btn-teal:hover {
+      background-color: #6ee7d4;
+      transform: translateY(-1px);
+    }
+
+    .btn-sky {
+      background-color: var(--sky);
+      color: var(--ink-dark);
+    }
+
+    .btn-sky:hover {
+      background-color: #b4e4ff;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background-color: var(--surface-2);
+      border-color: var(--border);
+      color: var(--teal);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--teal);
+      background-color: var(--surface-3);
+    }
+
+    .btn-dark {
+      background-color: var(--surface-3);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-dark:hover {
+      border-color: var(--sky);
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(11, 14, 19, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(50, 53, 59, 0.7);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--display);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--teal);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .main-nav a {
+      padding: 6px 12px;
+      font-family: var(--display);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      background-color: var(--surface-3);
+      color: var(--sky);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--sky);
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px 24px 24px;
+      background: var(--bg-void);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      padding: 12px 14px;
+      font-family: var(--display);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--surface);
+    }
+
+    .mobile-nav a:hover {
+      color: var(--sky);
+    }
+
+    /* 1. HERO / INICIO */
+    .hero {
+      position: relative;
+      padding: 128px 0 96px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(142, 213, 255, 0.1), transparent 36%),
+        radial-gradient(circle at 85% 60%, rgba(77, 220, 198, 0.09), transparent 38%),
+        var(--bg-void);
+      overflow: hidden;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--teal);
+    }
+
+    .coords-tag {
+      font-family: var(--display);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    .hero-headline {
+      max-width: 780px;
+      margin-bottom: 64px;
+    }
+
+    .hero-headline h1 {
+      font-size: clamp(2.8rem, 7vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--display);
+      font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+      color: var(--sky);
+      margin-bottom: 32px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Asymmetrical Hero Composition */
+    .hero-composition {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .specimen-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px;
+    }
+
+    .specimen-media {
+      background: var(--bg-void);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .specimen-media img {
+      width: 100%;
+      height: 620px;
+      object-fit: cover;
+    }
+
+    .specimen-media.square img {
+      height: 360px;
+    }
+
+    .specimen-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 6px 4px;
+      font-family: var(--display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .specimen-tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+    }
+
+    .hero-side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .quote-plate {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    .quote-plate blockquote {
+      font-family: var(--display);
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    /* Selected Works */
+    .selected-works {
+      padding: 96px 0;
+      background: var(--bg-base);
+      border-top: 1px solid var(--border);
+    }
+
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 24px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      display: block;
+      font-family: var(--display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .section-bar h2 {
+      font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+      font-weight: 700;
+    }
+
+    .works-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .work-card:hover {
+      border-color: var(--sky);
+      transform: translateY(-3px);
+    }
+
+    .work-card-top {
+      background: var(--bg-void);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--display);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .work-card-img {
+      background: var(--bg-void);
+      overflow: hidden;
+    }
+
+    .work-card-img img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+    }
+
+    .work-card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .work-card-body h3 {
+      font-size: 1.375rem;
+      font-weight: 500;
+    }
+
+    .work-card-cat {
+      font-family: var(--display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+    }
+
+    .work-card-foot {
+      margin-top: auto;
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--display);
+      font-size: 0.75rem;
+      color: var(--sky);
+    }
+
+    /* Manifesto Statement */
+    .manifesto {
+      padding: 96px 0;
+      background: var(--bg-void);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .manifesto-label {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+      font-family: var(--display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--sky);
+    }
+
+    .manifesto-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .manifesto-quote {
+      font-family: var(--display);
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 56px;
+      max-width: 960px;
+    }
+
+    .terminal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .terminal-card h3 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin: 8px 0;
+    }
+
+    .terminal-card p {
+      color: var(--text-muted);
+      max-width: 500px;
+    }
+
+    .terminal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 2. PORTAFOLIO / GALERÍA DE TRABAJOS */
+    .portfolio {
+      padding: 96px 0;
+      background: var(--bg-base);
+    }
+
+    .portfolio-header {
+      margin-bottom: 28px;
+    }
+
+    .portfolio-header h2 {
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--sky);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--surface-3);
+      border-color: var(--sky);
+      color: var(--sky);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-card {
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .gallery-card:hover {
+      border-color: var(--teal);
+    }
+
+    .gallery-card.hidden-card {
+      display: none;
+    }
+
+    .gallery-card.span-7 { grid-column: span 7; }
+    .gallery-card.span-5 { grid-column: span 5; }
+    .gallery-card.span-4 { grid-column: span 4; }
+    .gallery-card.span-8 { grid-column: span 8; }
+    .gallery-card.span-6 { grid-column: span 6; }
+
+    .gallery-img-wrap {
+      background: var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-card:hover .gallery-img-wrap img {
+      transform: scale(1.02);
+    }
+
+    .gallery-cat-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      background: rgba(11, 14, 19, 0.86);
+      color: var(--sky);
+      font-family: var(--display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .gallery-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .gallery-meta h3 {
+      font-size: 1.375rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .gallery-meta p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .gallery-arrow {
+      color: var(--text-dim);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .dossier-banner {
+      margin-top: 40px;
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      padding: 48px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .dossier-banner h3 {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 700;
+      max-width: 580px;
+      margin-top: 8px;
+    }
+
+    .dossier-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 3. CONTACTO */
+    .contact {
+      padding: 96px 0;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.08), transparent 40%),
+        var(--bg-base);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-hero {
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      margin-bottom: 56px;
+    }
+
+    .contact-hero h2 {
+      font-size: clamp(2.5rem, 5.5vw, 4rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .contact-hero p {
+      color: var(--text-muted);
+      font-size: 1.125rem;
+      font-weight: 300;
+      max-width: 576px;
+      margin-bottom: 24px;
+    }
+
+    .contact-direct-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .email-copy-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 46px;
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+
+    .email-copy-text {
+      color: var(--text);
+      font-family: ui-monospace, monospace;
+    }
+
+    .copy-btn {
+      padding: 6px 10px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      color: var(--sky);
+      font-family: var(--display);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .response-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    /* Bio & Focus */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 72px;
+    }
+
+    .bio-plate {
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      padding: 12px;
+    }
+
+    .bio-plate img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+    }
+
+    .bio-caption {
+      padding-top: 10px;
+      font-family: var(--display);
+      font-size: 0.75rem;
+      color: var(--sky);
+      letter-spacing: 0.06em;
+    }
+
+    .bio-right h3 {
+      font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .bio-points {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .bio-point {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .bio-num {
+      font-family: ui-monospace, monospace;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--sky);
+      padding-top: 2px;
+    }
+
+    .bio-num.teal { color: var(--teal); }
+
+    .bio-point h4 {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .bio-point p {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .metrics-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .metric-val {
+      display: block;
+      font-family: ui-monospace, monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .metric-val.sky { color: var(--sky); }
+
+    .metric-lbl {
+      font-family: var(--display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    /* Inquiry Form */
+    .inquiry-box {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      padding: 48px;
+    }
+
+    .inquiry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .inquiry-header h3 {
+      font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+      font-weight: 700;
+    }
+
+    .inquiry-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label,
+    .field-legend {
+      font-family: var(--display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .field input[type="text"],
+    .field textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--sky);
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .project-chips {
+      border: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-chips-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-option {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 8px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--display);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .chip-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .chip-option.selected,
+    .chip-option:has(input:checked) {
+      background: var(--teal-soft);
+      border-color: var(--teal-soft);
+      color: var(--ink-teal);
+      font-weight: 700;
+    }
+
+    .form-feedback {
+      display: none;
+      padding: 14px 16px;
+      font-size: 0.9375rem;
+      border: 1px solid transparent;
+    }
+
+    .form-feedback.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border-color: #f87171;
+      color: #fecaca;
+    }
+
+    .form-feedback.success {
+      display: block;
+      background: rgba(77, 220, 198, 0.14);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .submit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+    }
+
+    .channels-bar {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: var(--display);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .channels-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .channels-links a:hover {
+      color: var(--sky);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-void);
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-brand-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-badge {
+      padding: 2px 8px;
+      background: var(--surface-3);
+      border: 1px solid rgba(77, 220, 198, 0.25);
+      font-family: var(--display);
+      font-size: 0.7rem;
+      color: var(--teal);
+    }
+
+    .footer-brand p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: var(--display);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--sky);
+    }
+
+    .footer-sep {
+      color: var(--border-dim);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-composition,
+      .bio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .works-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-card.span-7,
+      .gallery-card.span-5,
+      .gallery-card.span-4,
+      .gallery-card.span-8,
+      .gallery-card.span-6 {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        padding: 0 20px;
+      }
+
+      .main-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 108px 0 64px;
+      }
+
+      .specimen-media img {
+        height: 400px;
+      }
+
+      .works-grid-3,
+      .gallery-card.span-7,
+      .gallery-card.span-5,
+      .gallery-card.span-4,
+      .gallery-card.span-8,
+      .gallery-card.span-6 {
+        grid-template-columns: 1fr;
+        grid-column: span 12;
+      }
+
+      .terminal-card,
+      .dossier-banner,
+      .inquiry-box {
+        padding: 28px 20px;
+      }
+
+      .bio-plate img {
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegación fija superior -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        KARMA HWA
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio" class="active">INICIO</a>
+        <a href="#portafolio">PORTAFOLIO</a>
+        <a href="#contacto">CONTACTO</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Menú móvil">
+      <a href="#inicio">INICIO</a>
+      <a href="#portafolio">PORTAFOLIO</a>
+      <a href="#contacto">CONTACTO</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SECCIÓN 1: INICIO -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="hero-meta-bar">
+          <span class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            AVAILABLE FOR COMMISSIONS
+          </span>
+          <span class="coords-tag">ARCHIVE // KARMA HWA — OSUNA KAREN</span>
+        </div>
+
+        <div class="hero-headline">
+          <h1>KARMA HWA</h1>
+          <p class="hero-subtitle">Artista, Ilustradora Digital &amp; Diseñadora Gráfica</p>
+          <div class="hero-ctas">
+            <a href="#portafolio" class="btn btn-teal">
+              EXPLORAR TRABAJOS
+              <span aria-hidden="true">→</span>
+            </a>
+            <!-- IMPORTANTE PARA KAREN: Agrega tu número de WhatsApp en lugar de 526690000000 -->
+            <a href="#contacto" class="btn btn-ghost">
+              WHATSAPP DIRECT
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-composition">
+          <div class="specimen-box">
+            <div class="specimen-media">
+              <img src="img/my-gears.webp" alt="My Gears — Obra editorial de Karma Hwa">
+            </div>
+            <div class="specimen-footer">
+              <span>My Gears</span>
+              <span class="specimen-tag">SPECIMEN 01</span>
+            </div>
+          </div>
+
+          <div class="hero-side-col">
+            <div class="specimen-box">
+              <div class="specimen-media square">
+                <img src="img/metamorfosis.webp" alt="Metamorfosis — Ilustración experimental de Karma Hwa">
+              </div>
+              <div class="specimen-footer">
+                <span>Metamorfosis</span>
+                <span class="specimen-tag">SPECIMEN 02</span>
+              </div>
+            </div>
+
+            <div class="quote-plate">
+              <blockquote>“Wonderland is better when you are completely lost”</blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OBRAS DESTACADAS -->
+    <section class="selected-works">
+      <div class="container">
+        <div class="section-bar">
+          <div>
+            <span class="section-kicker">02 // SELECTED VISUAL WORKS</span>
+            <h2>OBRAS DESTACADAS</h2>
+          </div>
+          <a href="#portafolio" class="btn btn-dark">VER ARCHIVO COMPLETO →</a>
+        </div>
+
+        <div class="works-grid-3">
+          <article class="work-card">
+            <div class="work-card-top">
+              <span>WORK 01</span>
+              <span>2024</span>
+            </div>
+            <div class="work-card-img">
+              <img src="img/a-new-me.webp" alt="A new me / KARMA">
+            </div>
+            <div class="work-card-body">
+              <h3>A new me / KARMA</h3>
+              <span class="work-card-cat">DIRECCIÓN DE ARTE &amp; ILUSTRACIÓN</span>
+              <div class="work-card-foot">
+                <span>VER EN GALERÍA</span>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-card-top">
+              <span>WORK 02</span>
+              <span>2024</span>
+            </div>
+            <div class="work-card-img">
+              <img src="img/genetics.webp" alt="Genetics / KARMA">
+            </div>
+            <div class="work-card-body">
+              <h3>Genetics / KARMA</h3>
+              <span class="work-card-cat">TIPOGRAFÍA EXPERIMENTAL &amp; GRÁFICA</span>
+              <div class="work-card-foot">
+                <span>VER EN GALERÍA</span>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-card-top">
+              <span>WORK 03</span>
+              <span>2024</span>
+            </div>
+            <div class="work-card-img">
+              <img src="img/paracosm.webp" alt="Paracosm / KARMA">
+            </div>
+            <div class="work-card-body">
+              <h3>Paracosm / KARMA</h3>
+              <span class="work-card-cat">EXPLORACIÓN TEXTURAL &amp; CROMO</span>
+              <div class="work-card-foot">
+                <span>VER EN GALERÍA</span>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFIESTO -->
+    <section class="manifesto">
+      <div class="container">
+        <div class="manifesto-label">
+          <span>03 // ETHOS &amp; STUDIO STATEMENT</span>
+          <div class="manifesto-line"></div>
+        </div>
+
+        <blockquote class="manifesto-quote">
+          “Diseño para marcas que rehúsan la uniformidad. Sistemas visuales donde la agresión punk converge con la delicadeza editorial.”
+        </blockquote>
+
+        <div class="terminal-card">
+          <div>
+            <span class="section-kicker">DISPONIBILIDAD ACTIVA</span>
+            <h3>¿INICIAMOS?</h3>
+            <p>Aceptando comisiones selectas para identidades completas, dirección de campaña y artefactos tangibles.</p>
+          </div>
+          <div class="terminal-actions">
+            <a href="#contacto" class="btn btn-sky">CHARLAR DIRECTO</a>
+            <a href="mailto:contacto@karmahwa.com" class="btn btn-dark">EMAIL DISPATCH</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: PORTAFOLIO / GALERÍA DE TRABAJOS -->
+    <section id="portafolio" class="portfolio">
+      <div class="container">
+        <div class="portfolio-header">
+          <span class="section-kicker">ARCHIVAL INDEX // 08 PIEZAS</span>
+          <h2>GALERÍA DE TRABAJOS</h2>
+
+          <div class="filter-bar" role="group" aria-label="Filtrar galería por disciplina">
+            <button type="button" class="filter-btn active" data-filter="todos">TODOS [08]</button>
+            <button type="button" class="filter-btn" data-filter="editorial">EDITORIAL &amp; FANZINE</button>
+            <button type="button" class="filter-btn" data-filter="tipografia">TIPOGRAFÍA</button>
+            <button type="button" class="filter-btn" data-filter="ilustracion">ILUSTRACIÓN &amp; FOTOGRAMAS</button>
+            <button type="button" class="filter-btn" data-filter="arte">ARTE</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- Card 1 -->
+          <article class="gallery-card span-7" data-category="editorial">
+            <div class="gallery-img-wrap">
+              <img src="img/nodus-tollens.webp" alt="Nodus tollens — Editorial y Fanzine">
+              <span class="gallery-cat-badge">EDITORIAL &amp; FANZINE</span>
+            </div>
+            <div class="gallery-meta">
+              <div>
+                <h3>Nodus tollens</h3>
+                <p>La vida no hace más sentido.</p>
+              </div>
+              <a href="#contacto" class="gallery-arrow" aria-label="Consultar sobre Nodus tollens">↗</a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="gallery-card span-5" data-category="ilustracion">
+            <div class="gallery-img-wrap">
+              <img src="img/dark-mode.webp" alt="Dark mode — Ilustración digital">
+              <span class="gallery-cat-badge">ILUSTRACIÓN</span>
+            </div>
+            <div class="gallery-meta">
+              <div>
+                <h3>Dark mode</h3>
+                <p>Dark mode is cool but I wish there was a blue mode.</p>
+              </div>
+              <a href="#contacto" class="gallery-arrow" aria-label="Consultar sobre Dark mode">↗</a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="gallery-card span-4" data-category="tipografia">
+            <div class="gallery-img-wrap">
+              <img src="img/co-existing.webp" alt="Co-existing — Tipografía y gráfica">
+              <span class="gallery-cat-badge">TIPOGRAFÍA</span>
+            </div>
+            <div class="gallery-meta">
+              <div>
+                <h3>Co-existing</h3>
+                <p>Engranajes, sin energía.</p>
+              </div>
+              <a href="#contacto" class="gallery-arrow" aria-label="Consultar sobre Co-existing">↗</a>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="gallery-card span-8" data-category="ilustracion">
+            <div class="gallery-img-wrap">
+              <img src="img/crowl-owl.webp" alt="Crowl / Owl — Ilustración y Fotogramas">
+              <span class="gallery-cat-badge">ILUSTRACIÓN &amp; FOTOGRAMAS</span>
+            </div>
+            <div class="gallery-meta">
+              <div>
+                <h3>Crowl / Owl</h3>
+                <p>Sometimes I hear you at a distance.</p>
+              </div>
+              <a href="#contacto" class="gallery-arrow" aria-label="Consultar sobre Crowl / Owl">↗</a>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="gallery-card span-5" data-category="tipografia">
+            <div class="gallery-img-wrap">
+              <img src="img/wonderland.webp" alt="Wonderland — Tipografía experimental">
+              <span class="gallery-cat-badge">TIPOGRAFÍA</span>
+            </div>
+            <div class="gallery-meta">
+              <div>
+                <h3>Wonderland</h3>
+                <p>We are completely lost.</p>
+              </div>
+              <a href="#contacto" class="gallery-arrow" aria-label="Consultar sobre Wonderland">↗</a>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="gallery-card span-7" data-category="ilustracion">
+            <div class="gallery-img-wrap">
+              <img src="img/des-vu.webp" alt="Dés Vu — Fotogramas y estudio visual">
+              <span class="gallery-cat-badge">FOTOGRAMAS</span>
+            </div>
+            <div class="gallery-meta">
+              <div>
+                <h3>Dés Vu</h3>
+                <p>Solo es un recuerdo.</p>
+              </div>
+              <a href="#contacto" class="gallery-arrow" aria-label="Consultar sobre Dés Vu">↗</a>
+            </div>
+          </article>
+
+          <!-- Card 7 -->
+          <article class="gallery-card span-6" data-category="editorial">
+            <div class="gallery-img-wrap">
+              <img src="img/charmolypi.webp" alt="Charmolypi — Editorial">
+              <span class="gallery-cat-badge">EDITORIAL &amp; FANZINE</span>
+            </div>
+            <div class="gallery-meta">
+              <div>
+                <h3>Charmolypi</h3>
+                <p>La nostalgia me consume.</p>
+              </div>
+              <a href="#contacto" class="gallery-arrow" aria-label="Consultar sobre Charmolypi">↗</a>
+            </div>
+          </article>
+
+          <!-- Card 8 -->
+          <article class="gallery-card span-6" data-category="arte">
+            <div class="gallery-img-wrap">
+              <img src="img/why-do-people.webp" alt="Why do people — Arte">
+              <span class="gallery-cat-badge">ARTE</span>
+            </div>
+            <div class="gallery-meta">
+              <div>
+                <h3>Why do people</h3>
+                <p>¿Por qué? ¡Por qué!</p>
+              </div>
+              <a href="#contacto" class="gallery-arrow" aria-label="Consultar sobre Why do people">↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="dossier-banner">
+          <div>
+            <span class="section-kicker">PRIVATE DISPATCH</span>
+            <h3>¿TE INTERESA ALGUNA DE MIS OBRAS?</h3>
+          </div>
+          <div class="dossier-actions">
+            <a href="#contacto" class="btn btn-teal">SOLICITAR DOSSIER COMPLETO</a>
+            <a href="#contacto" class="btn btn-dark">CONTACTO DIRECTO</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: CONTACTO -->
+    <section id="contacto" class="contact">
+      <div class="container">
+        <div class="contact-hero">
+          <h2>INICIAR PROYECTO</h2>
+          <p>Hablemos de tu próximo proyecto visual. Espacio reservado para colaboraciones selectas y encargos directos.</p>
+
+          <div class="contact-direct-row">
+            <!-- IMPORTANTE PARA KAREN: Cambia el enlace por tu número real de WhatsApp (ej. https://wa.me/526691234567) -->
+            <a href="#solicitar-encargo" class="btn btn-teal">
+              ESCRIBIR POR WHATSAPP
+              <span class="status-dot" style="background:var(--ink-teal);" aria-hidden="true"></span>
+            </a>
+
+            <div class="email-copy-box">
+              <span class="email-copy-text" id="email-text">CONTACTO@KARMAHWA.COM</span>
+              <button type="button" class="copy-btn" id="copy-email-btn">COPIAR</button>
+            </div>
+          </div>
+
+          <div class="response-note">
+            <span class="status-dot" aria-hidden="true"></span>
+            RESPUESTA HABITUAL &lt; 24 H
+          </div>
+        </div>
+
+        <div class="bio-grid">
+          <div class="bio-plate">
+            <img src="img/aura-pura.jpg" alt="Aura Pura — Artefacto visual de Karma Hwa">
+            <div class="bio-caption">PLATE // AURA PURA — KARMA HWA</div>
+          </div>
+
+          <div class="bio-right">
+            <h3>ESPECIALIDAD, ENFOQUE Y DISPONIBILIDAD.</h3>
+            <div class="bio-points">
+              <div class="bio-point">
+                <span class="bio-num">01/</span>
+                <div>
+                  <h4>ESPECIALIDAD</h4>
+                  <p>Identidades de marca completas para sellos discográficos, creadores independientes, editoriales y moda experimental contemporánea.</p>
+                </div>
+              </div>
+
+              <div class="bio-point">
+                <span class="bio-num teal">02/</span>
+                <div>
+                  <h4>ENFOQUE</h4>
+                  <p>Rigor tipográfico suizo combinado con imaginería analógica distorsionada, escaneos xerográficos y procesos táctiles de serigrafía.</p>
+                </div>
+              </div>
+
+              <div class="bio-point">
+                <span class="bio-num">03/</span>
+                <div>
+                  <h4>DISPONIBILIDAD</h4>
+                  <p>Aceptando encargos seleccionados y residencias para Q3/Q4 2025. Cupos deliberadamente limitados para garantizar profundidad de autor.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="metrics-pair">
+              <div class="metric-box">
+                <span class="metric-val">48H</span>
+                <span class="metric-lbl">DIAGNÓSTICO</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val sky">100%</span>
+                <span class="metric-lbl">DIRECCIÓN PURA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario Formspree -->
+        <div id="solicitar-encargo" class="inquiry-box">
+          <div class="inquiry-header">
+            <div>
+              <span class="section-kicker">DIRECT BRIEF // ENCARGOS</span>
+              <h3>SOLICITAR ENCARGO</h3>
+            </div>
+            <span class="coords-tag">FORM // 01</span>
+          </div>
+
+          <!-- IMPORTANTE PARA KAREN:
+               Cambia "TU_CODIGO" por tu código real de Formspree (por ejemplo: https://formspree.io/f/abcd1234)
+               para que las solicitudes lleguen a tu correo. -->
+          <form class="inquiry-form" id="karma-form" action="https://formspree.io/f/TU_CODIGO" method="POST" novalidate>
+            <div class="field">
+              <label for="nombre">01 / Nombre o marca *</label>
+              <input type="text" id="nombre" name="nombre" placeholder="p. ej. Studio 09 / Elena Rostova" required>
+            </div>
+
+            <div class="field">
+              <label for="referencia">02 / Enlace o referencias (opcional)</label>
+              <input type="text" id="referencia" name="referencia" placeholder="https://instagram.com/... o descripción breve">
+            </div>
+
+            <fieldset class="project-chips">
+              <legend class="field-legend">03 / Tipo de proyecto</legend>
+              <div class="project-chips-list">
+                <label class="chip-option">
+                  <input type="radio" name="tipo_proyecto" value="Identidad Visual" checked>
+                  <span>IDENTIDAD VISUAL</span>
+                </label>
+                <label class="chip-option">
+                  <input type="radio" name="tipo_proyecto" value="Portada / Editorial">
+                  <span>PORTADA / EDITORIAL</span>
+                </label>
+                <label class="chip-option">
+                  <input type="radio" name="tipo_proyecto" value="Ilustración &amp; Arte Experimental">
+                  <span>ILUSTRACIÓN &amp; ARTE EXPERIMENTAL</span>
+                </label>
+                <label class="chip-option">
+                  <input type="radio" name="tipo_proyecto" value="Dirección de Arte">
+                  <span>DIRECCIÓN DE ARTE</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div id="form-feedback" class="form-feedback" role="alert" aria-live="polite"></div>
+
+            <div class="submit-row">
+              <button type="submit" class="btn btn-sky" style="padding:14px 48px;">
+                ENVIAR MENSAJE →
+              </button>
+              <span class="coords-tag" style="color:var(--teal);">CONEXIÓN SEGURA</span>
+            </div>
+          </form>
+
+          <!-- IMPORTANTE PARA KAREN: Reemplaza "#" por tus enlaces reales -->
+          <div class="channels-bar">
+            <span style="color:var(--text-muted);">OTROS CANALES ACTIVOS:</span>
+            <div class="channels-links">
+              <a href="#">INSTAGRAM ↗</a>
+              <a href="#">ARE.NA ↗</a>
+              <a href="#">BEHANCE ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-top">
+          <span class="brand">KARMA HWA</span>
+          <span class="footer-badge">ARCHIVE 2025</span>
+        </div>
+        <p>Dirección Visual, experimentación gráfica y arte digital.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#">INSTAGRAM</a>
+        <span class="footer-sep">/</span>
+        <a href="#">ARE.NA</a>
+        <span class="footer-sep">/</span>
+        <a href="#">BEHANCE</a>
+        <span class="footer-sep">/</span>
+        <a href="#inicio">COLOPHON</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Menú móvil
+    const menuBtn = document.querySelector('.menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = mobileNav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Filtros del portafolio
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryCards = document.querySelectorAll('.gallery-card');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        galleryCards.forEach(card => {
+          const match = filter === 'todos' || card.dataset.category === filter;
+          card.classList.toggle('hidden-card', !match);
+        });
+      });
+    });
+
+    // Copiar correo
+    const copyBtn = document.getElementById('copy-email-btn');
+    const emailText = document.getElementById('email-text');
+    if (copyBtn && emailText) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(emailText.textContent.trim());
+          copyBtn.textContent = 'COPIADO ✓';
+          setTimeout(() => { copyBtn.textContent = 'COPIAR'; }, 2000);
+        } catch {
+          copyBtn.textContent = 'COPIAR';
+        }
+      });
+    }
+
+    // Respaldo visual de radio chips
+    document.querySelectorAll('.chip-option input').forEach(input => {
+      const sync = () => {
+        document.querySelectorAll(`.chip-option input[name="${input.name}"]`).forEach(el => {
+          el.parentElement.classList.toggle('selected', el.checked);
+        });
+      };
+      sync();
+      input.addEventListener('change', sync);
+    });
+
+    // Validación con mensajes definidos por Karen sin borrar lo escrito
+    const karmaForm = document.getElementById('karma-form');
+    const feedback = document.getElementById('form-feedback');
+    if (karmaForm && feedback) {
+      karmaForm.addEventListener('submit', (e) => {
+        const nombre = document.getElementById('nombre').value.trim();
+        if (!nombre) {
+          e.preventDefault();
+          feedback.className = 'form-feedback error';
+          feedback.textContent = 'Ocurrió un error, por favor, vuélvalo a intentar.';
+          document.getElementById('nombre').focus();
+          return;
+        }
+        // Si el código de Formspree aún no se configura, mostramos confirmación de prueba
+        if (karmaForm.action.includes('TU_CODIGO')) {
+          e.preventDefault();
+          feedback.className = 'form-feedback success';
+          feedback.textContent = '¡Gracias! Próximamente le enviaremos nuestra respuesta.';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
